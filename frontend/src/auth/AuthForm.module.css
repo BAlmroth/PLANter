@@ -72,6 +72,21 @@
   font-weight: 600;
 }
 
+/* "Try without an account": the second choice, so it is quieter than the submit button */
+.guest {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.guestButton {
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  background: var(--bg-dark);
+}
+
 .footer {
   margin: 24px 0 0;
   padding-top: 16px;
