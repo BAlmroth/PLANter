@@ -15,6 +15,7 @@ This app was created to fill the gap that most planning tools have. Instead of h
 ## Features
 
 - Register, log in and log out (Supabase Auth). Every user only sees their own projects.
+- Guest mode: try the app without an account, and add an email and password later to keep the projects.
 - Projects with a template, chosen when the project is created, plus a description and a color palette. Two templates:
   - **Web**: pages, components, functionality, data, design, assets, security, tests and tech stack.
   - **Game**: mechanics, story, characters, locations, quests, abilities, inventory, screens & UI, art, audio, playtests and engine & tools. Sub-kinds like enemies, weapons or currencies are groups.
@@ -111,6 +112,9 @@ Supabase holds the database, the logins and the uploaded images.
    - **Site URL:** `http://localhost:5173`
    - **Redirect URLs:** add `http://localhost:5173/reset-password` (the page the "Forgot password" email link opens)
 6. (Optional) Email confirmation: under **Authentication → Sign In / Providers → Email** you can turn **Confirm email** on or off. When it is on, you must click the link in the email before you can log in.
+7. **Turn on guest mode:** under **Authentication → Sign In / Providers**, turn on **Allow anonymous sign-ins** and **Allow manual linking**. Without them, "Try without an account" shows an error or a guest cannot save their work.
+
+   A guest is a real Supabase user without an email, so the API checks guests like everyone else. Supabase does not delete old guests by itself, and deleting one under **Authentication → Users** does not delete their projects or images.
 
 **Check:** the Storage page shows `inspiration-images` **without** a "Public" label.
 
@@ -485,7 +489,7 @@ After the first deploy, set `FRONTEND_URL` on Heroku to the Vercel URL, and add 
 | Backend crashes with "Cannot find module ... generated/prisma" | Run `npx prisma generate` in `backend/` |
 | Login page shows an error or nothing happens on Register | Check `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then restart `npm run dev` in `frontend/` (Vite only reads `.env` at start) |
 | Logged in, but projects fail to load ("Failed to fetch" or a CORS error in the browser console) | The backend is not running, `VITE_API_URL` is wrong, or `FRONTEND_URL` is not exactly `http://localhost:5173` |
-| The "Forgot password" email link opens the start page instead of "Reset password" | Add `http://localhost:5173/reset-password` to Redirect URLs (step 4) |
+| The "Forgot password" email link opens the start page instead of "Choose a password" | Add `http://localhost:5173/reset-password` to Redirect URLs (step 4) |
 | Image upload fails | The bucket `inspiration-images` is missing or misspelled (step 4) |
 | Strange errors like "Unknown argument `description`" | The database code is old: run `npx prisma generate` |
 

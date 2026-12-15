@@ -6,9 +6,10 @@ import { AuthLayout } from "./AuthLayout";
 import styles from "./AuthForm.module.css";
 import { Loader } from "../components/Loader";
 
-// Step 2 of a password reset: the user arrives from the email link.
-// Supabase reads the token in the link and logs the user in with a temporary
-// "recovery" session, so `user` is set. That session is what lets updateUser work.
+// Choose a password. The user arrives from an email link: step 2 of a password reset,
+// or a guest who just confirmed their email (SaveAccount).
+// Supabase reads the token in the link and logs the user in, so `user` is set.
+// That session is what lets updateUser work.
 export function ResetPassword() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
@@ -45,8 +46,22 @@ export function ResetPassword() {
     );
   }
 
+  // Still a guest: the email is not confirmed, so Supabase would refuse a password
+  if (user.is_anonymous) {
+    return (
+      <AuthLayout title="Save your work">
+        <p role="alert" className={styles.error}>
+          This confirmation link is invalid or has expired.
+        </p>
+        <p className={styles.footer}>
+          <Link to="/save-account">Request a new link</Link>
+        </p>
+      </AuthLayout>
+    );
+  }
+
   return (
-    <AuthLayout title="Reset password">
+    <AuthLayout title="Choose a password">
       <form className={styles.form} onSubmit={handleSubmit}>
         <label>
           New password
@@ -65,7 +80,7 @@ export function ResetPassword() {
           </p>
         )}
         <button type="submit" className={styles.submit} disabled={submitting}>
-          {submitting ? "Please wait…" : "Set new password"}
+          {submitting ? "Please wait…" : "Save password"}
         </button>
       </form>
     </AuthLayout>

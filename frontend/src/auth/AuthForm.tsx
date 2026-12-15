@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "./authContext";
 import styles from "./AuthForm.module.css";
 import { AuthLayout } from "./AuthLayout";
+import { GuestButton } from "./GuestButton";
 
 type Props = {
   title: string;
@@ -75,6 +76,7 @@ export function AuthForm({
           {submitting ? "Please wait…" : submitLabel}
         </button>
       </form>
+      <GuestButton />
       <p className={styles.footer}>{footer}</p>
     </AuthLayout>
   );
