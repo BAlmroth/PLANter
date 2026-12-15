@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from "react-router-dom";
+import { GuestBanner } from "../auth/GuestBanner";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -10,6 +11,7 @@ export function AppLayout() {
   return (
     <div className={styles.layout}>
       <Header />
+      <GuestBanner />
 
       <div className={styles.content}>
         {/* A crash in a page shows the error page here, with the header and footer still there.

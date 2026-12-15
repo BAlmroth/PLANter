@@ -1,4 +1,7 @@
 .modal {
+  /* Always the normal text, also when opened from a place with another font (the header) */
+  font-family: var(--sans);
+  font-size: 1rem;
   max-width: 420px;
   padding: 24px;
   color: var(--text);

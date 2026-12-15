@@ -1,0 +1,9 @@
+.banner {
+  margin: 0;
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-h);
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--border);
+}

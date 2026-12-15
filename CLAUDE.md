@@ -34,6 +34,10 @@ Prisma --> Supabase PostgreSQL (RLS, constraints)
 
 Login, registration and logout are done in the frontend directly against Supabase Auth. Everything else goes through Express.
 
+Guest mode: "Try without an account" (`GuestButton`) calls `signInAnonymously()`, which creates a real Supabase user without an email, only on click. The backend treats guests like any other user. The frontend checks `user.is_anonymous` to show `GuestBanner` and to warn before logout (a guest cannot log in again). `/save-account` adds an email with `updateUser`, and the link in that email opens `/reset-password`, where the password is chosen. The user id stays the same, so no data is moved.
+
+A guest who already has an account uses `/connect-account` instead. `moveGuestToAccount` logs in with a separate in-memory client, calls `POST /api/projects/claim-guest` as the account with the guest's token in the body, and only then switches the browser's session, so a failure before the move never costs the guest their work. `services/guest.ts` verifies the guest token with Supabase and requires `is_anonymous`: never accept a guest id, and never move projects out of a normal account. Only `projects.user_id` changes, everything else follows the project.
+
 ### Rules that must not be broken
 
 1. The frontend never reads or writes the database directly. Only Supabase Auth (and possibly Storage) is used from the frontend. All data goes through the Express API.
