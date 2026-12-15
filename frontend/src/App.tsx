@@ -14,6 +14,7 @@ import { Register } from "./auth/Register";
 import { ForgotPassword } from "./auth/ForgotPassword";
 import { ResetPassword } from "./auth/ResetPassword";
 import { SaveAccount } from "./auth/SaveAccount";
+import { ConnectAccount } from "./auth/ConnectAccount";
 import { AppLayout } from "./components/AppLayout";
 import { ErrorPage } from "./components/ErrorPage";
 
@@ -31,6 +32,8 @@ export function App() {
         <Route element={<ProtectedRoute />}>
           {/* A guest adds an email here to become a permanent user */}
           <Route path="/save-account" element={<SaveAccount />} />
+          {/* Or logs in to an account they already have */}
+          <Route path="/connect-account" element={<ConnectAccount />} />
           <Route element={<AppLayout />}>
           <Route path="/" element={<ProjectsPage />} />
           <Route path="/projects/new" element={<NewProjectPage />} />

@@ -15,7 +15,7 @@ This app was created to fill the gap that most planning tools have. Instead of h
 ## Features
 
 - Register, log in and log out (Supabase Auth). Every user only sees their own projects.
-- Guest mode: try the app without an account, and add an email and password later to keep the projects.
+- Guest mode: try the app without an account, and add an email and password later to keep the projects, or log in to an existing account and the projects move there.
 - Projects with a template, chosen when the project is created, plus a description and a color palette. Two templates:
   - **Web**: pages, components, functionality, data, design, assets, security, tests and tech stack.
   - **Game**: mechanics, story, characters, locations, quests, abilities, inventory, screens & UI, art, audio, playtests and engine & tools. Sub-kinds like enemies, weapons or currencies are groups.

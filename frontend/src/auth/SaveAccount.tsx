@@ -28,7 +28,7 @@ export function SaveAccount() {
         { emailRedirectTo: `${window.location.origin}/reset-password` },
       );
       if (error?.code === "email_exists") {
-        setError("This email already has an account. Use another email to keep your guest projects.");
+        setError("This email already has an account. Log in to it below to keep your projects.");
       } else if (error) setError(error.message);
       else setSent(true);
     } finally {
@@ -67,6 +67,8 @@ export function SaveAccount() {
         </form>
       )}
       <p className={styles.footer}>
+        Already have an account? <Link to="/connect-account">Log in and save</Link>
+        <br />
         <Link to="/">Back to your projects</Link>
       </p>
     </AuthLayout>

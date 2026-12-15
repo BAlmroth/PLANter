@@ -14,6 +14,8 @@ import {
   listProjects,
   updateProject,
 } from "../services/projects.js";
+import { claimGuestSchema } from "../schemas/guest.js";
+import { claimGuestProjects } from "../services/guest.js";
 import { getProjectProgress } from "../services/progress.js";
 import { getProjectWarnings } from "../services/warnings.js";
 import { getProjectChecklist } from "../services/checklist.js";
@@ -26,6 +28,13 @@ projectsRouter.use(requireAuth);
 projectsRouter.post("/", validate(createProjectSchema), async (req, res) => {
   const project = await createProject(req.userId!, req.body);
   res.status(201).json(project);
+});
+
+// A guest logs in to an account they already have: move the guest's projects to it.
+// req.userId is the account, the body holds the guest's token.
+projectsRouter.post("/claim-guest", validate(claimGuestSchema), async (req, res) => {
+  const { guestToken } = req.body as z.infer<typeof claimGuestSchema>;
+  res.json(await claimGuestProjects(req.userId!, guestToken));
 });
 
 // List projects

@@ -12,8 +12,9 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      // Last, so a caller can send another token (only moveGuestToAccount does)
+      ...options.headers,
     },
   });
 }
